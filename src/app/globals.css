@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens — deliberate dark-first "systems blueprint" identity.
+ * Deep ink-blue ground, warm amber accent (status-light amber), steel-blue
+ * secondary, engineering grid texture.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #0b1017;
+  --surface: #121926;
+  --surface-2: #1a2333;
+  --ink: #e8edf4;
+  --muted: #8c97a9;
+  --amber: #e8a33d;
+  --amber-strong: #f2b658;
+  --steel: #5b7bb0;
+  --line: #202b3d;
+  --good: #59c389;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-amber: var(--amber);
+  --color-amber-strong: var(--amber-strong);
+  --color-steel: var(--steel);
+  --color-line: var(--line);
+  --color-good: var(--good);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--amber) 30%, transparent);
+}
+
+/* Every in-page anchor target clears the sticky navbar. */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Engineering grid ground texture — kept faint so text stays primary. */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 78%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

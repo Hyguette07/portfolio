@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Portfolio
 
-## Getting Started
+A premium, dark-first personal portfolio built with **Next.js 16 (App Router)**,
+**TypeScript**, **Tailwind CSS v4**, **Framer Motion** and **Lucide icons**.
 
-First, run the development server:
+The Projects section showcases the **first 10 public repositories** from
+[github.com/Hyguette07](https://github.com/Hyguette07), with descriptions taken
+from each repository's README — nothing invented.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Make it yours — one file
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All content renders from **`src/data/profile.ts`**. Anything wrapped in
+`[SQUARE BRACKETS]` is a placeholder waiting for your real information:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Name, title, about, email, location, LinkedIn** — top of the file.
+2. **Stats** — replace `[ADD]` for "Years coding" with your real number.
+3. **Experience, Education, Leadership, Achievements** — replace the
+   placeholder entries (add or remove entries freely; the layout adapts).
+4. **Resume** — replace `public/resume.pdf` with your real CV (same filename).
+5. **Projects** — already filled from GitHub; edit descriptions or add a
+   `demo:` URL to any project to show a "Live demo" button.
 
-## Learn More
+## Design
 
-To learn more about Next.js, take a look at the following resources:
+Deliberate "systems blueprint" identity: deep ink-blue ground, status-light
+amber accent, steel-blue secondary, engineering grid texture. Type is
+Bricolage Grotesque (display) + Figtree (body) + IBM Plex Mono (annotations).
+Animations respect `prefers-reduced-motion`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+├── app/            layout (fonts, SEO), page, globals.css (design tokens), icon
+├── components/     Navbar, Hero, About, Skills, Projects, Timeline,
+│                   Experience, Education, Leadership, Achievements,
+│                   ResumeCta, Contact, Footer, Reveal, SectionHeading, icons
+└── data/
+    └── profile.ts  ← the only file you need to edit
+public/
+└── resume.pdf      ← replace with your real CV
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contact form note: the form validates on the client and opens the visitor's
+email app pre-filled (`mailto:`). To send real emails instead, add an API
+route with an email provider and point the form's submit handler at it.
